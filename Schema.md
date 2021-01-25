@@ -9,6 +9,7 @@
 | `email`           | string    | required                  |
 | `password`        | string    | required                  |
 | `bio`             | string    |                           |
+| `imgUrl`          | string    |                           |
 | `isAdmin`         | boolean   | required                  |
 | `createdAt`       | datetime  | required                  |
 | `updatedAt`       | datetime  | required                  |
