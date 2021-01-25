@@ -21,8 +21,9 @@ Class App, a Class Pass clone, is an extension of a retail e-commerce site that 
   + Logged in users can save classes
   + The booking count is displayed for each class
 
-### 5. Dashboard
-  + Users have a private dashboard of their booked and saved classes
+### 5. Profile
+  + Users have a private profile of their booked and saved classes
+  + Admins have a public profile of their future classes
 
 ### 6. Filter Classes
   + Users can filter classes by Day, Time of Day adjusted to their timezone, Language Offered, Price, and Categories
