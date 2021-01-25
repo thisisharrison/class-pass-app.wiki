@@ -3,63 +3,79 @@
 ## `users`
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
-| `id`              | integer   | not null, primary key     |
-| `fname`           | string    | not null, indexed, unique |
-| `lname`           | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |
-| `password`        | string    | not null                  |
-| `bio`             | string    | not null                  |
-| `createdAt`       | datetime  | not null                  |
-| `updatedAt`       | datetime  | not null                  |
+| `id`              | integer   | required, primary key     |
+| `fname`           | string    |                           |
+| `lname`           | string    |                           |
+| `email`           | string    | required                  |
+| `password`        | string    | required                  |
+| `bio`             | string    |                           |
+| `isAdmin`         | boolean   | required                  |
+| `createdAt`       | datetime  | required                  |
+| `updatedAt`       | datetime  | required                  |
 
 
 ## `classes`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `name`               | string    | not null                       |
-| `bio`                | integer   | not null, indexed, foreign key |
-| `user`               | integer   | not null, indexed, foreign key |
-| `start_time`         | integer   | not null, indexed, foreign key |
-| `end_time`           | integer   | not null, indexed, foreign key |
-| `createdAt`          | datetime  | not null                       |
-| `updatedAt`          | datetime  | not null                       |
+| `id`                 | integer   | required, primary key          |
+| `name`               | string    | required                       |
+| `bio`                | string    | required                       |
+| `admin`              | integer   | UserSchema, foreign key        |
+| `users`              | array     | UserSchema                     |
+| `tags`               | array     | TagSchema                      |
+| `languages`          | array     | LanguageSchema                 |
+| `startTime`          | datetime  | required                       |
+| `endTime`            | datetime  | required                       |
+| `createdAt`          | datetime  | required                       |
+| `updatedAt`          | datetime  | required                       |
 
   
 ## `bookings`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `user`            | integer   | not null, indexed, foreign key |
-| `class`           | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| column name       | data type | details                                      |
+|:------------------|:---------:|:---------------------------------------------|
+| `id`              | integer   | required, primary key                        |
+| `user`            | integer   | required, UserSchema, indexed, foreign key   |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
+| `createdAt`       | datetime  | required                                     |
+| `updatedAt`       | datetime  | required                                     |
 
 
 ## `saves`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `user`            | integer   | not null, indexed, foreign key |
-| `class`           | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| column name       | data type | details                                      |
+|:------------------|:---------:|:---------------------------------------------|
+| `id`              | integer   | required, primary key                        |
+| `user`            | integer   | required, UserSchema, indexed, foreign key   |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
+| `createdAt`       | datetime  | required                                     |
+| `updatedAt`       | datetime  | required                                     |
 
+// TBD: Should Bookings and Saves use array of class
+// TBD: Should Bookings and Saves include in UserScehma
 
 ## `tags`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `name`            | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| `id`              | integer   | required, primary key          |
+| `name`            | string    | required                       |
+| `createdAt`       | datetime  | required                       |
+| `updatedAt`       | datetime  | required                       |
 
 
 ## `taggings`
+| column name       | data type | details                                      |
+|:------------------|:---------:|:---------------------------------------------|
+| `id`              | integer   | required, primary key                        |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
+| `tag`             | integer   | required, TagSchema, indexed, foreign key    |
+| `createdAt`       | datetime  | required                                     |
+| `updatedAt`       | datetime  | required                                     |
+
+// TBD: Do we need Taggings if ClassSchema includes tagSchema array
+
+## `languages`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `class`           | integer   | not null, indexed, foreign key |
-| `tag`             | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| `id`              | integer   | required, primary key          |
+| `name`            | string    | required                       |
+| `createdAt`       | datetime  | required                       |
+| `updatedAt`       | datetime  | required                       |
