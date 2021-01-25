@@ -1,43 +1,65 @@
-# Postgres Database Schema
+# Database Schema
 
 ## `users`
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |         
-| `password_digest` | string    | not null                  |
-| `session_token`   | string    | not null, indexed, unique |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `fname`           | string    | not null, indexed, unique |
+| `lname`           | string    | not null, indexed, unique |
+| `email`           | string    | not null, indexed, unique |
+| `password`        | string    | not null                  |
+| `bio`             | string    | not null                  |
+| `createdAt`       | datetime  | not null                  |
+| `updatedAt`       | datetime  | not null                  |
 
-+ index on `username, unique: true`
-+ index on `email, unique: true`
-+ index on `session_token, unique: true`
-  
-## `chirps`
+
+## `classes`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `body`               | string    | not null                       |
-| `author_id`          | integer   | not null, indexed, foreign key |
-| `created_at`         | datetime  | not null                       |
-| `updated_at`         | datetime  | not null                       |
+| `name`               | string    | not null                       |
+| `bio`                | integer   | not null, indexed, foreign key |
+| `user`               | integer   | not null, indexed, foreign key |
+| `start_time`         | integer   | not null, indexed, foreign key |
+| `end_time`           | integer   | not null, indexed, foreign key |
+| `createdAt`          | datetime  | not null                       |
+| `updatedAt`          | datetime  | not null                       |
 
-+ `author_id` references `users`
-+ index on `author_id`
   
-## `likes`
+## `bookings`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `chirp_id`        | integer   | not null, indexed, foreign key |             
+| `user`            | integer   | not null, indexed, foreign key |
+| `class`           | integer   | not null, indexed, foreign key |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`  
-+ `chirp_id` references `chirps`
-+ index on `[:chirp_id, :user_id], unique: true`
 
-// We don't need a separate index for `chirp_id` or `user_id` because the first index adds it for us.
+## `saves`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user`            | integer   | not null, indexed, foreign key |
+| `class`           | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
+
+## `tags`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
+
+## `taggings`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `class`           | integer   | not null, indexed, foreign key |
+| `tag`             | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
