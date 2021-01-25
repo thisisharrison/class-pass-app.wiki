@@ -14,15 +14,15 @@
                 class: 'F45'
             },
             new: undefined
-        }
+        },
         saves: {
             all: {
                 _id: 20,
                 class: '30 min stretching'
                 ...,
-            }
+            },
             new: undefined
-        }
+        },
         tags: {
             all: {
                 _id: 1,
