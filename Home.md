@@ -1,4 +1,4 @@
-Welcome to the Class App wiki!
+Welcome to the Class Pass App wiki!
 
 # Class Pass App Design Documents
 [Class Pass App Live]()
