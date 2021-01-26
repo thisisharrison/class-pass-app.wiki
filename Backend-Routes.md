@@ -28,4 +28,4 @@
 + `POST /api/bookings` - book a class
 + `DELETE /api/bookings/:id` - removing booking
 
-* e-commerce homepage is for display, not part of class app.
+Note: e-commerce homepage is for display, not part of class app.
