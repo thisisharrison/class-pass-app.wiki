@@ -8,6 +8,14 @@
             }, 
             new: undefined
         },
+        reviews: {
+            {
+                _id: 1,
+                user: ,
+                text: 'Tough class!'
+            }, 
+            {newReview}
+        }
         bookings: {
             {
                 _id: 10,
