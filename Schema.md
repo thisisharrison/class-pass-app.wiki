@@ -9,7 +9,6 @@
 | `email`           | string    | required                  |
 | `password`        | string    | required                  |
 | `bio`             | string    |                           |
-| `imgUrl`          | string    |                           |
 | `isAdmin`         | boolean   | required                  |
 | `createdAt`       | datetime  | required                  |
 | `updatedAt`       | datetime  | required                  |
@@ -25,6 +24,8 @@
 | `users`              | array     | UserSchema                     |
 | `tags`               | array     | TagSchema                      |
 | `languages`          | array     | LanguageSchema                 |
+| `averageRating`      | integer   |                                |
+| `reviews`            | array     | ReviewSchema                   |
 | `startTime`          | datetime  | required                       |
 | `endTime`            | datetime  | required                       |
 | `createdAt`          | datetime  | required                       |
@@ -80,3 +81,15 @@
 | `name`            | string    | required                       |
 | `createdAt`       | datetime  | required                       |
 | `updatedAt`       | datetime  | required                       |
+
+
+## `reviews`
+| column name       | data type | details                                      |
+|:------------------|:---------:|:---------------------------------------------|
+| `id`              | integer   | required, primary key                        |
+| `user`            | integer   | required, UserSchema, indexed, foreign key   |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
+| `rating`          | integer   | required                                     |
+| `text`            | string    | required                                     |
+| `createdAt`       | datetime  | required                                     |
+| `updatedAt`       | datetime  | required                                     |
