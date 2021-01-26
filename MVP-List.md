@@ -1,6 +1,6 @@
 # MVP List
 
-Class App, a Class Pass clone, is an extension of a retail e-commerce site that allows users to find and attend brand ambassadors’ classes.
+Class Pass App, a Class Pass / Airbnb Experience clone, is an extension of a retail e-commerce site that allows users to find and attend brand ambassadors’ classes.
 
 ### 1. Hosting on Heroku
 
