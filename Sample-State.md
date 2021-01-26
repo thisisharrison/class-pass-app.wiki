@@ -8,7 +8,9 @@
                     ...
                 }
             ], 
-            new: undefined
+            new: undefined, 
+            saved: [],
+            booked: []
         },
         reviews: {
             all: [
@@ -20,18 +22,6 @@
             ],
             new: undefined
         },
-        bookings: [
-            {
-                _id: 10,
-                class: 'F45',
-            }
-        ],
-        saves: [
-            {
-                _id: 20,
-                class: '30 min stretching',
-            }
-        ],
         users: [
             {
                 _id: 1, 
