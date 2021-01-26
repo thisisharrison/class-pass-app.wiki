@@ -9,32 +9,43 @@
             new: undefined
         },
         bookings: {
-            all: {
+            {
                 _id: 10,
-                class: 'F45'
+                class: 'F45',
             },
-            new: undefined
+            {newBooking}
         },
         saves: {
-            all: {
+            {
                 _id: 20,
-                class: '30 min stretching'
-                ...,
+                class: '30 min stretching',
             },
-            new: undefined
+            {newSave}
         },
-        tags: {
-            all: {
-                _id: 1,
-                name: 'Yoga'
-            }
+        users: {
+            {
+                _id: 1, 
+                name: 'The Rock'
+            }, ...
         }
+        tags: [
+            {
+                _id: 1,
+                name: 'yoga'
+            }, ...
+        ], 
+        languages: [
+            {
+                _id: 1,
+                name: 'english'
+            }, ...
+        ]
     },
     session: { 
         isAuthenticated: true/false,
         isSignedIn: true/false,
-        currentUserId: 25,
-        localTimeZone: ,
+        currentUser: {user},
+        localTimeZone: '',
     },
     errors: {
         session: ["Incorrect password"],
@@ -42,7 +53,13 @@
         booking: ["Class exceeded limit"],
     },
     ui: {
-        loading: true/false
+        loading: true/false, 
+        filters: {
+            date: '1/1/2021',
+            tags: ['yoga', 'crossfit'], 
+            languages: ['mandarin', 'english'], 
+            timeOfDay: 'After 5pm'
+        }
     }
 }
 ```
