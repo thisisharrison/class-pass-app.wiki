@@ -26,7 +26,7 @@ Class App, a Class Pass clone, is an extension of a retail e-commerce site that 
   + Admins have a public profile of their future classes
 
 ### 6. Filter Classes
-  + Users can filter classes by Day, Time of Day adjusted to their timezone, Language Offered, Price, and Categories
+  + Users can filter classes by Day, Time of Day adjusted to their timezone, Language Offered, and Categories
 
 ### 7. Production README
 
