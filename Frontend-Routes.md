@@ -1,20 +1,30 @@
 ## Frontend Routes
 + `/`
-  + `Splash`
+    + `Splash`
 + `/login`
-  + `SessionForm`
+    + `SessionForm`
 + `/signup`
-  + `SessionForm`
-+ `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
+    + `SessionForm`
++ `/classes`
+    + `FilterBar`
+    + `ClassIndex`
+        + `ClassIndexItem`
 + `/users/:userId`
-  + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+    + `ProfileComponent`
+    + `ClassIndex`
+        + `ClassIndexItem`
+    + `BookingIndex`
+        + `ClassIndexItem`
+    + `SaveIndex`
+        + `ClassIndexItem` 
++ `/classes/new`
+    + `ClassForm`
++ `/classes/:classId/edit`
+    + `ClassForm`
++ `/classes/:classId`
+    + `ClassShow`
+        + `ClassDetail`
+        + `ReviewIndex`
+            + `ReviewIndexItem`
++ `/reviews/new`
+    + `ReviewForm`
