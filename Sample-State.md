@@ -36,18 +36,18 @@
                 name: 'The Rock'
             }, ...
         }
-        tags: [
+        tags: {
             {
                 _id: 1,
                 name: 'yoga'
             }, ...
-        ], 
-        languages: [
+        }, 
+        languages: {
             {
                 _id: 1,
                 name: 'english'
             }, ...
-        ]
+        }
     },
     session: { 
         isAuthenticated: true/false,
