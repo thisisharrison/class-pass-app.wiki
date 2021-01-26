@@ -2,52 +2,54 @@
 {
     entities: {
         classes: {
-            all: {
-                _id: 1, 
-                ...
-            }, 
+            all: [
+                {
+                    _id: 1, 
+                    ...
+                }
+            ], 
             new: undefined
         },
         reviews: {
-            {
-                _id: 1,
-                user: ,
-                text: 'Tough class!'
-            }, 
-            {newReview}
-        }
-        bookings: {
+            all: [
+                {
+                    _id: 1,
+                    user: ,
+                    text: 'Tough class!'
+                }, 
+            ],
+            new: undefined
+        },
+        bookings: [
             {
                 _id: 10,
                 class: 'F45',
-            },
-            {newBooking}
-        },
-        saves: {
+            }
+        ],
+        saves: [
             {
                 _id: 20,
                 class: '30 min stretching',
-            },
-            {newSave}
-        },
-        users: {
+            }
+        ],
+        users: [
             {
                 _id: 1, 
                 name: 'The Rock'
             }, ...
-        }
-        tags: {
+        ],
+        tags: [
             {
                 _id: 1,
                 name: 'yoga'
             }, ...
-        }, 
-        languages: {
+        ], 
+        languages: [
             {
                 _id: 1,
                 name: 'english'
             }, ...
-        }
+        ]
     },
     session: { 
         isAuthenticated: true/false,
