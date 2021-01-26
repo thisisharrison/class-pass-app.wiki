@@ -1,7 +1,7 @@
 Welcome to the Class App wiki!
 
-# Class App Design Documents
-[Class App Live]()
+# Class Pass App Design Documents
+[Class Pass App Live]()
 
 + [MVP list](mvp-list)
 + [Schema](schema)
