@@ -6,6 +6,8 @@
         currentUser: {
             _id: 0,
             name: 'Young Grasshopper',
+            // We want our state to use object for saves and bookings
+            // We can delete from state quickly
             saves: {
                 classId: {...}
             },

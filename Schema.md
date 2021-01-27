@@ -23,16 +23,9 @@
     password: 'stewie123', (hashed)
     bio: 'Trying to loose weight',
     isAdmin: false,
-    // embedding classes with ids as keys
-    saves: {  
-        'CCC': {_id: 'CCC', name: ...}, 
-    }, 
-    // embedding schedule with ids as keys,
-    // and only the class ref, startTime and endTime
-    // bookings should get deleted by user or if startTime < currentTime
-    bookings: {
-        'SSS': {_id: 'SSS', class: ObjectId("CCC"), startTime: ..., endTime: ...}
-    }
+    // allows cascade delete for when class or schedule is cancelled
+    saves: [classSchema],
+    bookings: [scheduleSchema]
 }
 ```
 
@@ -45,9 +38,11 @@
 | `admin`              | integer   | UserSchema, foreign key        |
 | `tags`               | array     | string embedded                |
 | `languages`          | array     | required, string embedded      |
+| `review`             | object    | ReviewSchema                   |
 | `newReviews`         | integer   |                                |
 | `averageRating`      | integer   |                                |
 | `reviews`            | array     | ReviewSchema                   |
+| `schedule`           | object    | ScheduleSchema                 |
 | `schedules`          | array     | ScheduleSchema                 |
 | `createdAt`          | datetime  | required                       |
 | `updatedAt`          | datetime  | required                       |
@@ -62,52 +57,12 @@ Class -|-< Schedule
     admin: 'Zen master',
     tags: [ 'Meditation' ],
     languages: [ 'English', 'Spanish' ],
+    review: ReviewSchema, // Creating a review
     numReviews: 21,
     averageRating: 4.8,
-    reviews: [ // array of references to review documents
-        ObjectID("RRR")
-    ],
-    schedules: [ // array of schedule documents
-        ObjectID("SSS")
-    ]
-}
-```
-
-## `schedules`
-| column name       | data type | details                                      |
-|:------------------|:---------:|:---------------------------------------------|
-| `id`              | integer   | required, primary key                        |
-| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
-| `bookings`        | array     | required, BookingSchema                      |
-| `createdAt`       | datetime  | required                                     |
-| `updatedAt`       | datetime  | required                                     |
-
-Schedule -|-< Booking
-```js
-{
-    class: ObjectID("CCC"),
-    bookings: [ 
-        // array of references to booking documents
-        ObjectID("BBB")
-    ],
-    startTime: ..., // UTC date time
-    endTime: ... // UTC date time
-}
-```
-
-## `bookings`
-| column name       | data type | details                                           |
-|:------------------|:---------:|:--------------------------------------------------|
-| `id`              | integer   | required, primary key                             |
-| `user`            | integer   | required, UserSchema, indexed, foreign key        |
-| `schedule`        | integer   | required, ScheduleSchema, indexed, foreign key    |
-| `createdAt`       | datetime  | required                                          |
-| `updatedAt`       | datetime  | required                                          |
-
-```js
-{
-    user: ObjectId("123"),
-    shcedule: ObjectID("SSS")
+    reviews: [ReviewSchema], // Push review to reviews
+    schedule: ScheduleSchema // Creating a schedule
+    schedules: [ScheduleSchema] // Push schedule to schedules
 }
 ```
 
@@ -128,6 +83,41 @@ Schedule -|-< Booking
     class: ObjectID("CCC"),
     rating: 5, 
     text: 'amazing!'
+}
+```
+
+## `schedules`
+| column name       | data type | details                                      |
+|:------------------|:---------:|:---------------------------------------------|
+| `id`              | integer   | required, primary key                        |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
+| `bookings`        | array     | required, BookingSchema                      |
+| `createdAt`       | datetime  | required                                     |
+| `updatedAt`       | datetime  | required                                     |
+
+Schedule -|-< Booking
+```js
+{
+    class: ObjectID("CCC"),
+    bookings: [BookingSchema],
+    startTime: ..., // UTC date time
+    endTime: ... // UTC date time
+}
+```
+
+## `bookings`
+| column name       | data type | details                                           |
+|:------------------|:---------:|:--------------------------------------------------|
+| `id`              | integer   | required, primary key                             |
+| `user`            | integer   | required, UserSchema, indexed, foreign key        |
+| `schedule`        | integer   | required, ScheduleSchema, indexed, foreign key    |
+| `createdAt`       | datetime  | required                                          |
+| `updatedAt`       | datetime  | required                                          |
+
+```js
+{
+    user: ObjectId("123"),
+    shcedule: ObjectID("SSS")
 }
 ```
 
