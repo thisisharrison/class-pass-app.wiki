@@ -2,7 +2,7 @@
 
 ## HTML
 
-+ `GET /` - returns e-commerce homepage*
++ `GET /` - returns landing page
 
 ## API Endpoints
 
@@ -16,6 +16,14 @@
 + `POST /api/classes` - creates a class
 + `PATCH /api/classes/:id` - edit a class
 + `DELETE /api/classes/:id` - remove a class
+// Note: Probably do not need these as I reference schedule and reviews in class document
++ `GET /api/classes/:id/reviews` 
++ `GET /api/classes/:id/schedules` 
+
+### `schedules`
++ `POST /api/schedules` - creates a schedule
++ `PATCH /api/schedules/:id` - edit a schedule
++ `DELETE /api/schedules/:id` - remove a schedule
 
 ### `reviews`
 + `POST /api/reviews` - creates a review
@@ -26,6 +34,4 @@
 
 ### `bookings`
 + `POST /api/bookings` - book a class
-+ `DELETE /api/bookings/:id` - removing booking
-
-Note: e-commerce homepage is for display, not part of class app.
++ `DELETE /api/bookings/:id` - removing booking (should delete from class and user too)

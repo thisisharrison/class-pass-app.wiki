@@ -9,21 +9,31 @@
     + `FilterBar`
     + `ClassIndex`
         + `ClassIndexItem`
+            + `ScheduleIndex`
+                + `ScheduleIndexItem`
 + `/users/:userId`
     + `ProfileComponent`
-    + `ClassIndex`
+    + `ClassIndex` (only if admin, show future schedule)
         + `ClassIndexItem`
-    + `BookingIndex`
+    + `BookingIndex` (comes from user)
         + `ClassIndexItem`
-    + `SaveIndex`
+    + `SaveIndex` (comes from user)
         + `ClassIndexItem` 
 + `/classes/new`
     + `ClassForm`
 + `/classes/:classId/edit`
     + `ClassForm`
++ `/schedules/new`
+    + `ClassDetail`
+    + `ScheduleForm`
++ `/schedules/:scheduleId/edit`
+    + `ClassDetail`
+    + `ScheduleForm`
 + `/classes/:classId`
     + `ClassShow`
         + `ClassDetail`
+        + `ScheduleIndex`
+            + `ScheduleIndexItem`
         + `ReviewIndex`
             + `ReviewIndexItem`
 + `/reviews/new`
