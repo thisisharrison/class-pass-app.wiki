@@ -35,9 +35,9 @@
 | `id`                 | integer   | required, primary key          |
 | `name`               | string    | required                       |
 | `bio`                | string    | required                       |
-| `admin`              | integer   | UserSchema, foreign key        |
-| `tags`               | array     | string embedded                |
-| `languages`          | array     | required, string embedded      |
+| `admin`              | integer   | UserSchema, indexed, foreign key        |
+| `tags`               | array     | string, indexed                |
+| `languages`          | array     | required, indexed, embedded      |
 | `review`             | object    | ReviewSchema                   |
 | `newReviews`         | integer   |                                |
 | `averageRating`      | integer   |                                |
