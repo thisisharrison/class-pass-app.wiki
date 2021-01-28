@@ -10,6 +10,7 @@
 | `password`        | string    | required                  |
 | `bio`             | string    |                           |
 | `isAdmin`         | boolean   | required                  |
+| `photo`           | string    | required                  |
 | `saves`           | array     | classSchema               |
 | `bookings`        | array     | scheduleSchema            |
 | `createdAt`       | datetime  | required                  |
@@ -23,6 +24,7 @@
     password: 'stewie123', (hashed)
     bio: 'Trying to loose weight',
     isAdmin: false,
+    photo: 'http://imgurl.com',
     // allows cascade delete for when class or schedule is cancelled
     saves: [classSchema],
     bookings: [scheduleSchema]
@@ -38,11 +40,9 @@
 | `admin`              | integer   | UserSchema, indexed, foreign key        |
 | `tags`               | array     | string, indexed                |
 | `languages`          | array     | required, indexed, embedded      |
-| `review`             | object    | ReviewSchema                   |
 | `newReviews`         | integer   |                                |
 | `averageRating`      | integer   |                                |
 | `reviews`            | array     | ReviewSchema                   |
-| `schedule`           | object    | ScheduleSchema                 |
 | `schedules`          | array     | ScheduleSchema                 |
 | `createdAt`          | datetime  | required                       |
 | `updatedAt`          | datetime  | required                       |
@@ -57,12 +57,10 @@ Class -|-< Schedule
     admin: 'Zen master',
     tags: [ 'Meditation' ],
     languages: [ 'English', 'Spanish' ],
-    review: ReviewSchema, // Creating a review
     numReviews: 21,
     averageRating: 4.8,
-    reviews: [ReviewSchema], // Push review to reviews
-    schedule: ScheduleSchema // Creating a schedule
-    schedules: [ScheduleSchema] // Push schedule to schedules
+    reviews: [ReviewSchema], 
+    schedules: [ScheduleSchema] 
 }
 ```
 
@@ -83,6 +81,15 @@ Class -|-< Schedule
     class: ObjectID("CCC"),
     rating: 5, 
     text: 'amazing!'
+}
+// Embedding also works if user can only make one review
+{
+    class: ObjectID("CCC),
+    reviews: [{
+        user: 
+        rating: 
+        text:
+    }]
 }
 ```
 
