@@ -98,7 +98,7 @@ Class -|-< Schedule
 |:------------------|:---------:|:---------------------------------------------|
 | `id`              | integer   | required, primary key                        |
 | `class`           | integer   | required, ClassSchema, indexed, foreign key  |
-| `bookings`        | array     | required, BookingSchema                      |
+| `students`        | array     | required, userSchema                      |
 | `createdAt`       | datetime  | required                                     |
 | `updatedAt`       | datetime  | required                                     |
 
@@ -106,11 +106,13 @@ Schedule -|-< Booking
 ```js
 {
     class: ObjectID("CCC"),
-    bookings: [BookingSchema],
+    students: [userSchema], 
     startTime: ..., // UTC date time
     endTime: ... // UTC date time
 }
 ```
+
+// Note: We probably do not need these following
 
 ## `bookings`
 | column name       | data type | details                                           |
@@ -128,8 +130,6 @@ Schedule -|-< Booking
 }
 ```
 
-
-// Note: We probably do not need these following
 
 ## `saves`
 | column name       | data type | details                                      |
