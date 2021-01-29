@@ -55,8 +55,8 @@ Class -|-< Schedule
     name: 'Breathing and Meditation',
     bio: 'Welcome...',
     admin: 'Zen master',
-    tags: [ 'Meditation' ],
-    languages: [ 'English', 'Spanish' ],
+    tags: [ 'Meditation' ], // Plan how to query it 
+    languages: [ 'English', 'Spanish' ], // Plan how to query it 
     numReviews: 21,
     averageRating: 4.8,
     reviews: [ReviewSchema], 
