@@ -1,7 +1,7 @@
 # Database Schema
 
 ## `User`
-User -|-< Class saved
+User -|-< Class saved  
 User -|-< ClassTime booked
 
 | column name       | data type | details                   |

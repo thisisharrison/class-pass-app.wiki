@@ -16,17 +16,12 @@
 + `POST /api/classes` - creates a class
 + `PATCH /api/classes/:id` - edit a class
 + `DELETE /api/classes/:id` - remove a class
-// Note: Probably do not need these as I reference schedule and reviews in class document
-+ `GET /api/classes/:id/reviews` 
-+ `GET /api/classes/:id/schedules` 
++ `GET /api/classes/:id/classtimes` - return all class time of a class
 
-### `schedules`
-+ `POST /api/schedules` - creates a schedule
-+ `PATCH /api/schedules/:id` - edit a schedule
-+ `DELETE /api/schedules/:id` - remove a schedule
-
-### `reviews`
-+ `POST /api/reviews` - creates a review
+### `classtimes`
++ `POST /api/classtimes` - creates a class time
++ `PATCH /api/classtimes/:id` - edit a class time
++ `DELETE /api/classtimes/:id` - remove a class time
 
 ### `saves`
 + `POST /api/saves` - saves a class
@@ -35,3 +30,11 @@
 ### `bookings`
 + `POST /api/bookings` - book a class
 + `DELETE /api/bookings/:id` - removing booking (should delete from class and user too)
+
+# Bonus
+
+### `classes`
++ `GET /api/classes/:id/reviews` 
+
+### `reviews`
++ `POST /api/reviews` - creates a review
