@@ -12,10 +12,12 @@ User -|-< ClassTime booked
 | `email`           | string    | required                  |
 | `password`        | string    | required                  |
 | `bio`             | string    |                           |
+| `city`            | string    |                           |
+| `affiliate`       | string    |                           |
 | `isAdmin`         | boolean   | required                  |
 | `photo`           | string    | required                  |
 | `saves`           | array     | ClassSchema               |
-| `bookings`        | array     | ClassTimeSchema            |
+| `classtimes`      | array     | ClassTimeSchema           |
 
 ```js
 {
@@ -26,29 +28,30 @@ User -|-< ClassTime booked
     bio: 'Trying to loose weight',
     isAdmin: false,
     photo: 'http://imgurl.com',
-    saves: [ClassSchema],
-    bookings: [ClassTimeSchema]
+    saves: [ObjectId("CCC")],
+    classtimes: [ObjectId("CCC)]
 }
 ```
 
 ## `Class`
-Class -|-< Taggings
+Class -|-< Tags
+Class -|-< Languages
 
-| column name          | data type | details                        |
-|:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | required, primary key          |
-| `name`               | string    | required                       |
-| `bio`                | string    | required                       |
-| `admin`              | integer   | UserSchema, indexed, foreign key        |
-| `tags`               | array     | TaggingSchema, indexed                |
-| `languages`          | array     | required, indexed, embedded      |
+| column name          | data type | details                             |
+|:---------------------|:---------:|:------------------------------------|
+| `id`                 | integer   | required, primary key               |
+| `name`               | string    | required                            |
+| `description`        | string    | required                            |
+| `admin`              | integer   | UserSchema, indexed, foreign key    |
+| `tags`               | array     | Strings                             |
+| `languages`          | array     | Strings                             |
 
 ```js
 {
     name: 'Breathing and Meditation',
-    bio: 'Breathe You Shall',
+    description: 'Breathe You Shall',
     admin: 'Yoda',
-    tags: [ TaggingSchema ], 
+    tags: [ 'Yoga', 'Meditation' ], 
     languages: [ 'English', 'Spanish' ]
 }
 ```
@@ -56,43 +59,28 @@ Class -|-< Taggings
 ## `ClassTime`
 User -|-< ClassTime >-|- Class
 
-| column name       | data type | details                                      |
-|:------------------|:---------:|:---------------------------------------------|
-| `id`              | integer   | required, primary key                        |
-| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
-| `students`        | array     | required, UserSchema                      |
-| `startTime`       | datetime  | required                                     |
-| `endTime`       | datetime  | required                                     |
+| column name       | data type | details                                         |
+|:------------------|:---------:|:------------------------------------------------|
+| `id`              | integer   | required, primary key                           |
+| `class`           | integer   | required, ClassSchema, indexed, foreign key     |
+| `students`        | array     | UserSchema, Embedded document                   |
+| `startTime`       | integer   | unix                                            |
+| `endTime`         | integer   | unix                                            |
 
 ```js
 {
     class: ObjectID("CCC"),
-    students: [UserSchema], 
-    startTime: ..., // UTC date time
-    endTime: ... // UTC date time
+    students: [{
+      _id, 
+      fname, 
+      lname, 
+      email, 
+      photo
+    }], 
+    startTime: ..., 
+    endTime: ... 
 }
 ```
-
-## `Tag`
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | required, primary key          |
-| `name`            | string    | required                       |
-| `createdAt`       | datetime  | required                       |
-| `updatedAt`       | datetime  | required                       |
-
-
-## `Tagging`
-Class -|-< Taggings
-
-| column name       | data type | details                                      |
-|:------------------|:---------:|:---------------------------------------------|
-| `id`              | integer   | required, primary key                        |
-| `class`           | integer   | required, ClassSchema, indexed, foreign key  |
-| `tag`             | integer   | required, TagSchema, indexed, foreign key    |
-| `createdAt`       | datetime  | required                                     |
-| `updatedAt`       | datetime  | required                                     |
 
 
 # Bonus

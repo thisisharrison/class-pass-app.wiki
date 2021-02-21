@@ -1,40 +1,45 @@
 ## Frontend Routes
 + `/`
-    + `Splash`
-+ `/login`
-    + `SessionForm`
-+ `/signup`
-    + `SessionForm`
+    + `Homepage`
+
++ `/account/login`
+  + `Session`
+    + `LoginFormContainer`
+      + `SessionForm`
+    + `SignUpFormContainer`
+      + `SessionForm`
+
 + `/classes`
-    + `FilterBar`
+  + `SearchContainer`
+    + `FilterForm`
+    + `ClassIndexContainer`
+      + `ClassIndexItem`
+      + `SavesContainer`
+        + `SavesToggle`
+
++ `/classes/:id`
+  + `ClassShow`
+    + `ClassDetail`
+    + `ClassTimeIndex`
+      + `ClassTimeIndexItem`
+        + `BookingsContainer`
+          + `BookingToggle`
+
++ `/classes/:id/edit`
+  + `ClassShow`
+  + `ClassForm`
+    + `ClassTimeForm`
+      + `ClassTimeIndex`
+        + `ClassTimeIndexItem`
+
++ `/new-class`
+  + `ClassForm`
+            
++ `/profile`
+  + `ProfileContainer` 
     + `ClassIndex`
         + `ClassIndexItem`
-            + `ScheduleIndex`
-                + `ScheduleIndexItem`
-+ `/users/:userId`
-    + `ProfileComponent`
-    + `ClassIndex` (only if admin, show future schedule)
+    + `BookingIndex`
         + `ClassIndexItem`
-    + `BookingIndex` (comes from user)
-        + `ClassIndexItem`
-    + `SaveIndex` (comes from user)
+    + `SaveIndex`
         + `ClassIndexItem` 
-+ `/classes/new`
-    + `ClassForm`
-+ `/classes/:classId/edit`
-    + `ClassForm`
-+ `/schedules/new`
-    + `ClassDetail`
-    + `ScheduleForm`
-+ `/schedules/:scheduleId/edit`
-    + `ClassDetail`
-    + `ScheduleForm`
-+ `/classes/:classId`
-    + `ClassShow`
-        + `ClassDetail`
-        + `ScheduleIndex`
-            + `ScheduleIndexItem`
-        + `ReviewIndex`
-            + `ReviewIndexItem`
-+ `/reviews/new`
-    + `ReviewForm`

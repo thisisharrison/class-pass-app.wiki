@@ -1,66 +1,67 @@
 ```js
 {
-    session: { 
-        isAuthenticated: true/false,
-        isSignedIn: true/false,
-        currentUser: {
-            _id: 0,
-            name: 'Young Grasshopper',
-            // We want our state to use object for saves and bookings
-            // We can delete from state quickly
-            saves: {
-                classId: {...}
-            },
-            bookings: {
-                scheduleId: {...}
-            }
+  entities: {
+    classTimes: {
+      all: [{
+        _id,
+        class: {
+          _id,
+          name,
+          ...
         },
-        localTimeZone: '',
+        startTime,
+        endTime,
+        students: [
+          {
+            // still need to populate this
+            email,
+            fname,
+            lname,
+            photo
+          },
+          {...}
+        ]
+      }, 
+      {...}
+    ], new: undefined},
+    classes: {
+      all: {
+        _id1: {
+          admin: {
+            _id,
+            fname,
+            ...
+          },
+          classTimes: [{
+            _id,
+            startTime,
+            endTime
+          }],
+          description: 'abc',
+          name: 'name',
+          tags: ['sample', 'state'],
+          languages: ['English']
+        },
+        _id2: {...}
+      }, 
+      new: undefined
     },
-    errors: {
-        session: ["Incorrect password"],
-        classScheduleForm: ["Missing end time"],
-        booking: ["Class exceeded limit"],
-    },
-    ui: {
-        loading: true/false, 
-        filters: {
-            date: '1/1/2021',
-            tags: ['yoga', 'crossfit'], 
-            languages: ['spanish', 'english'], 
-            timeOfDay: 'After 5pm'
-        }
-    }, 
-    entities: {
-        users: [
-            {
-                _id: 1,
-                name: 'Sensai'
-            },
-            {
-                _id: 2,
-                name: 'Yoda'
-            }
-        ],
-        classes: {
-            all: [
-                {
-                    _id: 10,
-                    name: 'Kung Fu Fighting'
-                }
-            ],
-            new: undefined
-        }, 
-        schedules: {
-            all: [
-                {
-                    _id: 20,
-                    classId: 10,
-                    startTime: ...,
-                    endTime: ...
-                }
-            ],
-            new: undefined
-        }
-    }
+    dashboard: {bookings: [{...}], saves: [{...}], classes: [{...}]}
+  },
+  errors: {
+    session: {...}, classes: {...}, classtimes: {...}
+  },
+  session: {
+    isAuthenticated: true, 
+    isAdmin: false, 
+    user: {...}
+  }
+  ui: {
+    filters: {options: {
+      options: {tags: ['Yoga'], startTime: [1614268800]}
+    }, queryParams: "?tags=Yoga&startTime=1614268800"},
+    greetings: {promptLogin: false, promoBanner: true},
+    loading: {indexLoading: false, detailLoading: false}
+  }
+}
 ```

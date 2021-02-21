@@ -11,25 +11,28 @@
 + `POST /api/login` - redirects to classes
 
 ### `classes`
-+ `GET /api/classes` - returns relevant classes (filtered by `req.data`)
-+ `GET /api/classes/:id` - returns single class
-+ `POST /api/classes` - creates a class
-+ `PATCH /api/classes/:id` - edit a class
-+ `DELETE /api/classes/:id` - remove a class
-+ `GET /api/classes/:id/classtimes` - return all class time of a class
+#+ `GET /api/classes` - returns relevant classes (filtered by `req.query`)
+#+ `GET /api/classes/:id` - returns single class
+#+ `POST /api/classes` - creates a class
+#+ `PATCH /api/classes/:id` - edit a class
+#+ `DELETE /api/classes/:id` - remove a class
 
 ### `classtimes`
-+ `POST /api/classtimes` - creates a class time
-+ `PATCH /api/classtimes/:id` - edit a class time
-+ `DELETE /api/classtimes/:id` - remove a class time
+#+ `GET /api/class/:classId/` - return all class time of a class
+#+ `POST /api/class/:classId/` - creates a class time
+#+ `PATCH /api/classtimes/:id` - edit a class time
+#+ `DELETE /api/classtimes/:id` - remove a class time
 
 ### `saves`
-+ `POST /api/saves` - saves a class
-+ `DELETE /api/saves/:id` - removing from save 
+#+ `GET /api/saves` - get current user's saved classes
+#+ `POST /api/saves` - saves a class
+#+ `DELETE /api/saves/:id` - removing from save 
 
 ### `bookings`
-+ `POST /api/bookings` - book a class
-+ `DELETE /api/bookings/:id` - removing booking (should delete from class and user too)
+#+ `GET /api/saves` - get current user's booked class times
++ `POST /api/bookings` - book a class time
++ `DELETE /api/bookings/:id` - removing a class time 
+(delete user from `classTime.students`)
 
 # Bonus
 

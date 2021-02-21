@@ -1,6 +1,6 @@
 # MVP List
 
-Class Pass App, a Class Pass / Airbnb Experience clone, is an extension of a retail e-commerce site that allows users to find and attend brand ambassadors’ classes.
+This Airbnb Online Experience and Class Pass clone is an extension of an e-commerce site that allows users to find and attend brand ambassadors’ online classes around the globe.
 
 ### 1. Hosting on Heroku
 
@@ -27,10 +27,10 @@ Class Pass App, a Class Pass / Airbnb Experience clone, is an extension of a ret
 
 ### 5. Profile
   + Users have a private profile of their booked and saved classes
-  + Admins have a public profile of their future classes
+  + Admins have a private profile of their created classes
 
 ### 6. Filter Classes
-  + Users can filter classes by Day, Time of Day adjusted to their timezone, Language Offered, and Categories
+  + Users can filter classes by Day in their timezone, Languages Offered, and Categories
 
 ### 7. Bonus: Ratings and Reviews
   + Logged in users can rate and review classes
